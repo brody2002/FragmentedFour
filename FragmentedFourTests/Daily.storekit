@@ -1,0 +1,20 @@
+{
+  "identifier": "0E21002E-E531-4255-9510-4AA44D904E01",
+  "nonRenewingSubscriptions": [],
+  "products": [],
+  "settings": {"_locale": "en_US", "_storefront": "USA"},
+  "subscriptionGroups": [{
+    "id": "42004200", "name": "Daily", "localizations": [],
+    "subscriptions": [{
+      "adHocOffers": [], "codeOffers": [], "displayPrice": "3.00",
+      "familyShareable": false, "groupNumber": 1, "internalID": "6420042001",
+      "introductoryOffer": null, "localizations": [{
+        "description": "One fresh word puzzle each day.", "displayName": "Fragment 4 Daily", "locale": "en_US"
+      }],
+      "productID": "brody.FragmentedFour.daily.monthly",
+      "recurringSubscriptionPeriod": "P1M", "referenceName": "Fragment 4 Daily",
+      "subscriptionGroupID": "42004200", "type": "RecurringSubscription"
+    }]
+  }],
+  "version": {"major": 3, "minor": 0}
+}

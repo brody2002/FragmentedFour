@@ -1,0 +1,93 @@
+import XCTest
+
+final class PlayTests: XCTestCase {
+    @MainActor
+    private func launch() -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchArguments = ["-fragment-ui-tests", UUID().uuidString]
+        app.launch()
+        XCTAssertTrue(app.buttons["play"].waitForExistence(timeout: 15))
+        return app
+    }
+
+    @MainActor
+    private func capture(_ name: String) {
+        let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+
+    @MainActor
+    func testPlay() throws {
+        continueAfterFailure = false
+        let app = launch()
+        capture("Home")
+        try app.performAccessibilityAudit(for: [.hitRegion, .sufficientElementDescription])
+        app.buttons["play"].tap()
+        XCTAssertTrue(app.buttons["hint"].waitForExistence(timeout: 5))
+        app.buttons["hint"].tap()
+        capture("Hint")
+        XCTAssertEqual(app.staticTexts["notice"].label, "Try CR then OSS")
+        for tile in ["cr", "oss", "ro", "ad"] { app.buttons["tile-\(tile)"].tap() }
+        XCTAssertEqual(app.staticTexts["draft"].label, "CROSSROAD")
+        capture("Board")
+        app.buttons["submit"].tap()
+        XCTAssertEqual(app.staticTexts["score"].label, "8 pts")
+        for tile in ["hap", "pi", "ne", "ss"] { app.buttons["tile-\(tile)"].tap() }
+        app.buttons["submit"].tap()
+        XCTAssertTrue(app.alerts.firstMatch.waitForExistence(timeout: 3))
+        app.buttons["Play level 2"].tap()
+        XCTAssertTrue(app.navigationBars["Level 2"].waitForExistence(timeout: 4))
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(app.buttons["play"].waitForExistence(timeout: 10))
+        app.buttons["play"].tap()
+        XCTAssertTrue(app.navigationBars["Level 2"].waitForExistence(timeout: 4))
+    }
+
+    @MainActor
+    func testGuideAndLevels() {
+        continueAfterFailure = false
+        let app = launch()
+        app.buttons["guide"].tap()
+        app.buttons["RAIN"].tap()
+        app.buttons["BOW"].tap()
+        XCTAssertTrue(app.staticTexts["RAINBOW  +2"].exists)
+        capture("Guide")
+        app.navigationBars.buttons.firstMatch.tap()
+        app.buttons["levels"].tap()
+        XCTAssertTrue(app.buttons["level-1"].waitForExistence(timeout: 4))
+        XCTAssertFalse(app.buttons["level-2"].isEnabled)
+        capture("Levels")
+    }
+
+    @MainActor
+    func testDailyAndSettings() {
+        continueAfterFailure = false
+        let app = launch()
+        app.buttons["daily"].tap()
+        XCTAssertTrue(app.buttons["Restore purchases"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Fragment 4 Daily"].exists)
+        app.navigationBars.buttons.firstMatch.tap()
+        app.buttons["settings"].tap()
+        XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.switches.firstMatch.exists)
+        capture("Settings")
+    }
+
+    @MainActor
+    func testLargeTextBoard() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = [
+            "-fragment-ui-tests", UUID().uuidString, "-UIPreferredContentSizeCategoryName",
+            "UICTContentSizeCategoryAccessibilityL"
+        ]
+        app.launch()
+        XCTAssertTrue(app.buttons["play"].waitForExistence(timeout: 15))
+        app.buttons["play"].tap()
+        XCTAssertTrue(app.buttons["tile-oss"].waitForExistence(timeout: 5))
+        capture("LargeText")
+    }
+}

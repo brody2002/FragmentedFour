@@ -5,13 +5,20 @@
 	};
 	objectVersion = 77;
 	objects = {
+		F41000000000000000000005 = {isa = PBXTargetDependency; target = 96DD6D292CF672ED00E25B78; targetProxy = F41000000000000000000004; };
+		F41000000000000000000004 = {isa = PBXContainerItemProxy; containerPortal = 96DD6D222CF672ED00E25B78; proxyType = 1; remoteGlobalIDString = 96DD6D292CF672ED00E25B78; remoteInfo = FragmentedFour; };
+		F40000000000000000000005 = {isa = PBXTargetDependency; target = 96DD6D292CF672ED00E25B78; targetProxy = F40000000000000000000004; };
+		F40000000000000000000004 = {isa = PBXContainerItemProxy; containerPortal = 96DD6D222CF672ED00E25B78; proxyType = 1; remoteGlobalIDString = 96DD6D292CF672ED00E25B78; remoteInfo = FragmentedFour; };
 
 /* Begin PBXBuildFile section */
-		96041C552D0A128300B347A9 /* NavigationTransitions in Frameworks */ = {isa = PBXBuildFile; productRef = 96041C542D0A128300B347A9 /* NavigationTransitions */; };
+		96041C552D0A128300B347A9 /* Swinject in Frameworks */ = {isa = PBXBuildFile; productRef = 96041C542D0A128300B347A9 /* Swinject */; };
+		F40000000000000000000011 = {isa = PBXBuildFile; productRef = 96041C542D0A128300B347A9; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		96DD6D2A2CF672ED00E25B78 /* FragmentedFour.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FragmentedFour.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F40000000000000000000001 = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; path = FragmentedFourTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F41000000000000000000001 = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; path = FragmentedFourUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -33,6 +40,8 @@
 			path = FragmentedFour;
 			sourceTree = "<group>";
 		};
+		F40000000000000000000002 = {isa = PBXFileSystemSynchronizedRootGroup; path = FragmentedFourTests; sourceTree = "<group>"; };
+		F41000000000000000000002 = {isa = PBXFileSystemSynchronizedRootGroup; path = FragmentedFourUITests; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -40,16 +49,20 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				96041C552D0A128300B347A9 /* NavigationTransitions in Frameworks */,
+				96041C552D0A128300B347A9 /* Swinject in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		F40000000000000000000007 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (F40000000000000000000011,); runOnlyForDeploymentPostprocessing = 0; };
+		F41000000000000000000007 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		96DD6D212CF672ED00E25B78 = {
 			isa = PBXGroup;
 			children = (
+				F41000000000000000000002,
+				F40000000000000000000002,
 				96DD6D2C2CF672ED00E25B78 /* FragmentedFour */,
 				96DD6D2B2CF672ED00E25B78 /* Products */,
 			);
@@ -58,6 +71,8 @@
 		96DD6D2B2CF672ED00E25B78 /* Products */ = {
 			isa = PBXGroup;
 			children = (
+				F41000000000000000000001,
+				F40000000000000000000001,
 				96DD6D2A2CF672ED00E25B78 /* FragmentedFour.app */,
 			);
 			name = Products;
@@ -83,12 +98,14 @@
 			);
 			name = FragmentedFour;
 			packageProductDependencies = (
-				96041C542D0A128300B347A9 /* NavigationTransitions */,
+				96041C542D0A128300B347A9 /* Swinject */,
 			);
 			productName = FragmentedFour;
 			productReference = 96DD6D2A2CF672ED00E25B78 /* FragmentedFour.app */;
 			productType = "com.apple.product-type.application";
 		};
+		F40000000000000000000003 = {isa = PBXNativeTarget; buildConfigurationList = F40000000000000000000010; buildPhases = (F40000000000000000000006, F40000000000000000000007, F40000000000000000000012,); dependencies = (F40000000000000000000005,); fileSystemSynchronizedGroups = (F40000000000000000000002,); name = FragmentedFourTests; productName = FragmentedFourTests; productReference = F40000000000000000000001; productType = "com.apple.product-type.bundle.unit-test"; };
+		F41000000000000000000003 = {isa = PBXNativeTarget; buildConfigurationList = F41000000000000000000010; buildPhases = (F41000000000000000000006, F41000000000000000000007,); dependencies = (F41000000000000000000005,); fileSystemSynchronizedGroups = (F41000000000000000000002,); name = FragmentedFourUITests; productName = FragmentedFourUITests; productReference = F41000000000000000000001; productType = "com.apple.product-type.bundle.ui-testing"; };
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -99,6 +116,8 @@
 				LastSwiftUpdateCheck = 1610;
 				LastUpgradeCheck = 1610;
 				TargetAttributes = {
+				F41000000000000000000003 = {TestTargetID = 96DD6D292CF672ED00E25B78; };
+				F40000000000000000000003 = {TestTargetID = 96DD6D292CF672ED00E25B78; };
 					96DD6D292CF672ED00E25B78 = {
 						CreatedOnToolsVersion = 16.1;
 					};
@@ -114,13 +133,15 @@
 			mainGroup = 96DD6D212CF672ED00E25B78;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				96041C532D0A128300B347A9 /* XCRemoteSwiftPackageReference "swiftui-navigation-transitions" */,
+				96041C532D0A128300B347A9 /* XCRemoteSwiftPackageReference "Swinject" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 96DD6D2B2CF672ED00E25B78 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
+				F41000000000000000000003,
+				F40000000000000000000003,
 				96DD6D292CF672ED00E25B78 /* FragmentedFour */,
 			);
 		};
@@ -134,6 +155,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		F40000000000000000000012 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -144,6 +166,8 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		F40000000000000000000006 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		F41000000000000000000006 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
 /* End PBXSourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
@@ -199,7 +223,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 18.1;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
@@ -256,7 +280,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 18.1;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
@@ -272,7 +296,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1.1.2;
+				CURRENT_PROJECT_VERSION = 200;
 				DEVELOPMENT_ASSET_PATHS = "\"FragmentedFour/Preview Content\"";
 				DEVELOPMENT_TEAM = L979M8V7RW;
 				ENABLE_PREVIEWS = YES;
@@ -288,7 +312,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.1.2;
+				MARKETING_VERSION = 2.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = brody.FragmentedFour;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -296,7 +320,8 @@
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
+				CODE_SIGN_ENTITLEMENTS = Configuration/FragmentedFour.entitlements;
 				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
@@ -307,7 +332,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1.1.2;
+				CURRENT_PROJECT_VERSION = 200;
 				DEVELOPMENT_ASSET_PATHS = "\"FragmentedFour/Preview Content\"";
 				DEVELOPMENT_TEAM = L979M8V7RW;
 				ENABLE_PREVIEWS = YES;
@@ -323,7 +348,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.1.2;
+				MARKETING_VERSION = 2.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = brody.FragmentedFour;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -331,11 +356,16 @@
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
+				CODE_SIGN_ENTITLEMENTS = Configuration/FragmentedFour.entitlements;
 				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
 		};
+		F40000000000000000000008 = {isa = XCBuildConfiguration; buildSettings = {GENERATE_INFOPLIST_FILE = YES; DEVELOPMENT_TEAM = L979M8V7RW; SWIFT_VERSION = 6.0; TARGETED_DEVICE_FAMILY = 1; PRODUCT_BUNDLE_IDENTIFIER = brody.FragmentedFourTests; PRODUCT_NAME = "$(TARGET_NAME)"; BUNDLE_LOADER = "$(TEST_HOST)"; TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FragmentedFour.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/FragmentedFour"; }; name = Debug; };
+		F40000000000000000000009 = {isa = XCBuildConfiguration; buildSettings = {GENERATE_INFOPLIST_FILE = YES; DEVELOPMENT_TEAM = L979M8V7RW; SWIFT_VERSION = 6.0; TARGETED_DEVICE_FAMILY = 1; PRODUCT_BUNDLE_IDENTIFIER = brody.FragmentedFourTests; PRODUCT_NAME = "$(TARGET_NAME)"; BUNDLE_LOADER = "$(TEST_HOST)"; TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FragmentedFour.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/FragmentedFour"; }; name = Release; };
+		F41000000000000000000008 = {isa = XCBuildConfiguration; buildSettings = {GENERATE_INFOPLIST_FILE = YES; DEVELOPMENT_TEAM = L979M8V7RW; SWIFT_VERSION = 6.0; TARGETED_DEVICE_FAMILY = 1; PRODUCT_BUNDLE_IDENTIFIER = brody.FragmentedFourUITests; PRODUCT_NAME = "$(TARGET_NAME)"; TEST_TARGET_NAME = FragmentedFour; }; name = Debug; };
+		F41000000000000000000009 = {isa = XCBuildConfiguration; buildSettings = {GENERATE_INFOPLIST_FILE = YES; DEVELOPMENT_TEAM = L979M8V7RW; SWIFT_VERSION = 6.0; TARGETED_DEVICE_FAMILY = 1; PRODUCT_BUNDLE_IDENTIFIER = brody.FragmentedFourUITests; PRODUCT_NAME = "$(TARGET_NAME)"; TEST_TARGET_NAME = FragmentedFour; }; name = Release; };
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -357,24 +387,26 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		F40000000000000000000010 = {isa = XCConfigurationList; buildConfigurations = (F40000000000000000000008, F40000000000000000000009,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		F41000000000000000000010 = {isa = XCConfigurationList; buildConfigurations = (F41000000000000000000008, F41000000000000000000009,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		96041C532D0A128300B347A9 /* XCRemoteSwiftPackageReference "swiftui-navigation-transitions" */ = {
+		96041C532D0A128300B347A9 /* XCRemoteSwiftPackageReference "Swinject" */ = {
 			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/davdroman/swiftui-navigation-transitions";
+			repositoryURL = "https://github.com/Swinject/Swinject.git";
 			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 0.14.0;
+				kind = exactVersion;
+				version = 2.10.0;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		96041C542D0A128300B347A9 /* NavigationTransitions */ = {
+		96041C542D0A128300B347A9 /* Swinject */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 96041C532D0A128300B347A9 /* XCRemoteSwiftPackageReference "swiftui-navigation-transitions" */;
-			productName = NavigationTransitions;
+			package = 96041C532D0A128300B347A9 /* XCRemoteSwiftPackageReference "Swinject" */;
+			productName = Swinject;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
