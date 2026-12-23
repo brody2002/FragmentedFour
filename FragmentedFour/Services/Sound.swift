@@ -1,6 +1,10 @@
 import AVFAudio
 
-enum Cue: String, CaseIterable { case tap, confirm, complete, miss }
+enum Cue: String, CaseIterable {
+    case tap, first, second, third, fourth, confirm, complete, miss
+
+    static let fragments: [Cue] = [.first, .second, .third, .fourth]
+}
 
 @MainActor
 protocol PlayingSounds: AnyObject {
@@ -15,7 +19,9 @@ final class SoundPlayer: PlayingSounds {
         try? AVAudioSession.sharedInstance().setCategory(.ambient)
         for cue in Cue.allCases {
             if let file = Bundle.main.url(forResource: cue.rawValue, withExtension: "wav") {
-                players[cue] = try? AVAudioPlayer(contentsOf: file)
+                let player = try? AVAudioPlayer(contentsOf: file)
+                player?.prepareToPlay()
+                players[cue] = player
             }
         }
     }

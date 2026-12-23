@@ -8,24 +8,32 @@ struct Round {
 
     let puzzle: Puzzle
     private let dictionary: Set<String>
+    private var arrangement: [String]
+    private var bonusWordIndex: Int?
     private(set) var words: [[String]] = []
-    private(set) var order: [String]
+    private(set) var solved: [[String]] = []
     private(set) var selection: [String] = []
     private(set) var hint: [String] = []
 
     init(puzzle: Puzzle, dictionary: Set<String>, saved: [[String]] = []) {
         self.puzzle = puzzle
         self.dictionary = dictionary
-        order = puzzle.tiles
+        arrangement = puzzle.tiles
         for word in saved where puzzle.accepts(word, dictionary: dictionary) && !words.contains(word) {
-            words.append(word)
+            record(word)
         }
     }
 
-    var solved: [[String]] {
-        puzzle.targets.filter { target in
-            words.contains { $0.count == 4 && $0.joined() == target.joined() }
-        }
+    private mutating func record(_ word: [String]) {
+        words.append(word)
+        guard word.count == 4,
+            let target = puzzle.targets.first(where: { $0.joined() == word.joined() }),
+            !solved.contains(target)
+        else { return }
+        // Pin the board's four tiles in discovery order, even if another split spells the same word.
+        solved.append(target)
+        if solved.count == puzzle.targets.count { bonusWordIndex = words.count - 1 }
+        hint = []
     }
 
     static func points(for fragments: [String]) -> Int {
@@ -33,8 +41,12 @@ struct Round {
         return 1 << (fragments.count - 1)
     }
 
+    func points(at index: Int) -> Int {
+        Self.points(for: words[index]) + (index == bonusWordIndex ? 40 : 0)
+    }
+
     var score: Int {
-        words.reduce(0) { $0 + Self.points(for: $1) } + (solved.count == 5 ? 40 : 0)
+        words.indices.reduce(0) { $0 + points(at: $1) }
     }
 
     mutating func toggle(_ tile: String) {
@@ -47,11 +59,12 @@ struct Round {
     }
 
     mutating func clear() { selection = [] }
-    mutating func shuffle() { order.shuffle() }
+    mutating func shuffle() { arrangement.shuffle() }
 
-    mutating func group() {
-        let grouped = solved.flatMap { $0 }
-        order = grouped + order.filter { !grouped.contains($0) }
+    func order(pinningSolved: Bool = true) -> [String] {
+        guard pinningSolved, !solved.isEmpty else { return arrangement }
+        let pinned = solved.flatMap { $0 }
+        return arrangement.filter { !pinned.contains($0) } + pinned
     }
 
     mutating func showHint() {
@@ -64,11 +77,8 @@ struct Round {
         defer { clear() }
         guard puzzle.accepts(selection, dictionary: dictionary) else { return .invalid }
         guard !words.contains(selection) else { return .duplicate }
-        let before = score
         let count = solved.count
-        words.append(selection)
-        let target = solved.count > count
-        if target { hint = [] }
-        return .scored(points: score - before, target: target)
+        record(selection)
+        return .scored(points: points(at: words.count - 1), target: solved.count > count)
     }
 }

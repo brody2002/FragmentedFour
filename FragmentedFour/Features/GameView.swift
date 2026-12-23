@@ -1,68 +1,5 @@
 import SwiftUI
 
-@Observable
-@MainActor
-final class GameModel {
-    var round: Round
-    var notice = ""
-    var milestone: String?
-    var grouping = false
-    private let dictionary: Set<String>
-
-    init(puzzle: Puzzle, dictionary: Set<String>, saved: Record) {
-        self.dictionary = dictionary
-        round = Round(puzzle: puzzle, dictionary: dictionary, saved: saved.words)
-    }
-
-    func restore(_ record: Record) {
-        guard record.words != round.words else { return }
-        round = Round(puzzle: round.puzzle, dictionary: dictionary, saved: record.words)
-        if grouping { round.group() }
-    }
-
-    func hint() {
-        round.showHint()
-        announce(
-            round.hint.isEmpty
-                ? "All five solved" : "Try " + round.hint.map { $0.uppercased() }.joined(separator: " then "))
-    }
-
-    func submit() -> Cue {
-        let word = round.selection.joined().uppercased()
-        let before = round.score
-        switch round.submit() {
-        case .invalid:
-            announce("Try another word")
-            return .miss
-        case .duplicate:
-            announce("Already found")
-            return .miss
-        case .scored(let points, let target):
-            if grouping { round.group() }
-            announce("\(word)  +\(points)")
-            if target && round.solved.count == 5 {
-                milestone = "Full set! +40 bonus"
-            } else if before < Puzzle.passScore && round.score >= Puzzle.passScore {
-                milestone = "Puzzle cleared"
-            } else if before < 100 && round.score >= 100 {
-                milestone = "Supernova!"
-            }
-            return (target || milestone != nil) ? .complete : .confirm
-        }
-    }
-
-    private func announce(_ message: String) {
-        notice = message
-        AccessibilityNotification.Announcement(message).post()
-    }
-
-    func restart() {
-        round = Round(puzzle: round.puzzle, dictionary: dictionary)
-        notice = ""
-        grouping = false
-    }
-}
-
 struct GameView: View {
     let model: AppModel
     @State
@@ -71,6 +8,8 @@ struct GameView: View {
     private var showWords = false
     @State
     private var restarting = false
+    @AppStorage("v2.pinSolved")
+    private var pinSolved = true
     @AppStorage("v2.sound")
     private var audio = true
     @Environment(\.accessibilityReduceMotion)
@@ -86,9 +25,10 @@ struct GameView: View {
     }
 
     private var id: BoardID { game.round.puzzle.id }
-    private var round: Round { game.round }
+    private var round: Round { game.displayedRound }
     private var next: Int? {
         guard case .level(let number) = id, number < Puzzle.levelCount, model.book[id].passed else { return nil }
+        if round.score < Puzzle.passScore && game.round.score >= Puzzle.passScore { return nil }
         return number + 1
     }
 
@@ -99,12 +39,15 @@ struct GameView: View {
                 VStack(spacing: compact ? 6 : 16) {
                     scoreHeader
                     Spacer(minLength: 0)
-                    composition
+                    WordComposition(game: game) { showWords = true }
                     grid(compact: compact)
+                        .allowsHitTesting(game.submission == nil)
                     actions
+                        .disabled(game.submission != nil)
                     if let next {
                         Button("Next level  →") { advance(next) }
                             .frame(minHeight: 44)
+                            .disabled(game.submission != nil)
                     }
                     Spacer(minLength: 0)
                 }
@@ -113,9 +56,20 @@ struct GameView: View {
                 .frame(maxWidth: .infinity)
             }
         }
+        .task(id: game.submission?.id) {
+            await game.playSubmission(sound: audio ? model.sound : nil)
+        }
         .background(Color.paper)
         .navigationTitle(id.title).navigationBarTitleDisplayMode(.inline)
         .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Toggle(isOn: $pinSolved) {
+                    Label("Pin solved words", systemImage: pinSolved ? "pin.fill" : "pin")
+                }
+                .toggleStyle(.button)
+                .accessibilityIdentifier("pinSolved")
+                .disabled(game.submission != nil)
+            }
             ToolbarItem(placement: .topBarTrailing) {
                 Menu {
                     NavigationLink(value: Route.guide) { Label("How to play", systemImage: "questionmark.circle") }
@@ -124,14 +78,11 @@ struct GameView: View {
                     } label: {
                         Label("Restart puzzle", systemImage: "arrow.counterclockwise")
                     }
-                    Toggle("Group solved tiles", isOn: $game.grouping)
                 } label: {
                     Label("Puzzle options", systemImage: "ellipsis")
                 }
+                .disabled(game.submission != nil)
             }
-        }
-        .onChange(of: game.grouping) {
-            if game.grouping { game.round.group() } else { game.round.shuffle() }
         }
         .onChange(of: model.book[id]) { game.restore(model.book[id]) }
         .sheet(isPresented: $showWords) { FoundWords(round: round).presentationDetents([.medium, .large]) }
@@ -172,12 +123,16 @@ struct GameView: View {
                     showWords = true
                 } label: {
                     VStack(alignment: .trailing, spacing: 6) {
-                        Label("\(round.words.count) words", systemImage: "list.bullet")
-                            .font(.headline)
+                        Label(
+                            round.words.count == 1 ? "1 word" : "\(round.words.count) words",
+                            systemImage: "list.bullet"
+                        )
+                        .font(.headline)
                         Text("\(round.solved.count)/5 targets").font(.subheadline).foregroundStyle(Color.muted)
                     }
                     .frame(minHeight: 50)
                 }
+                .disabled(game.submission != nil)
                 .accessibilityIdentifier("found")
             }
             HStack(spacing: 5) {
@@ -192,56 +147,38 @@ struct GameView: View {
         }
     }
 
-    private var composition: some View {
-        VStack(spacing: 6) {
-            if round.selection.isEmpty {
-                Text(game.notice.isEmpty ? "Tap tiles to build a word" : game.notice)
-                    .font(.headline.weight(.medium))
-                    .foregroundStyle(game.notice.isEmpty ? Color.muted : Color.primary)
-                    .accessibilityIdentifier("notice")
-            } else {
-                Text(round.selection.joined().uppercased())
-                    .font(.title.weight(.medium)).tracking(1).lineLimit(1).minimumScaleFactor(0.4)
-                    .accessibilityIdentifier("draft")
-            }
-            HStack(spacing: 6) {
-                ForEach(0..<4, id: \.self) { index in
-                    Circle().fill(index < round.selection.count ? Color.primary : Color.muted.opacity(0.35))
-                        .frame(width: 6, height: 6)
-                }
-            }.accessibilityHidden(true)
-        }
-        .multilineTextAlignment(.center).frame(minHeight: 56)
-    }
-
     private func grid(compact: Bool) -> some View {
         let columns = typeSize.isAccessibilitySize ? 2 : 4
-        return LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: columns), spacing: 10) {
-            ForEach(round.order, id: \.self) { tile in
+        let order = round.order(pinningSolved: pinSolved)
+        let layout = Array(repeating: GridItem(.flexible(), spacing: 10), count: columns)
+        return LazyVGrid(columns: layout, spacing: 10) {
+            ForEach(order, id: \.self) { tile in
                 let index = round.selection.firstIndex(of: tile)
                 let hint = round.hint.firstIndex(of: tile)
-                let solved = round.solved.contains { $0.contains(tile) }
+                let target = round.solved.first { $0.contains(tile) }
                 Button {
+                    guard game.submission == nil else { return }
                     game.round.toggle(tile)
                     game.notice = ""
                     if audio { model.sound.play(.tap) }
                 } label: {
                     TileFace(
-                        tile: tile, selection: index, hint: hint, solved: solved, height: compact ? 46 : tileHeight)
+                        tile: tile, selection: index, hint: hint, solved: target != nil,
+                        pinned: pinSolved && target != nil, height: compact ? 46 : tileHeight)
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(tile.uppercased())
                 .accessibilityValue(
                     [
                         index.map { "Selected \($0 + 1)" }, hint.map { "Hint \($0 + 1)" },
-                        solved ? "Solved target" : nil
+                        target.map { "Solved word " + $0.joined() }
                     ].compactMap { $0 }.joined(separator: ", ")
                 )
                 .accessibilityAddTraits(index != nil ? .isSelected : [])
                 .accessibilityIdentifier("tile-\(tile)")
             }
         }
-        .animation(reduceMotion ? nil : .snappy, value: round.order)
+        .animation(reduceMotion ? nil : .easeInOut(duration: 0.26), value: order)
     }
 
     private var actions: some View {
@@ -255,11 +192,12 @@ struct GameView: View {
                 .disabled(round.solved.count == 5).accessibilityIdentifier("hint")
                 Spacer()
                 Button {
-                    game.grouping = false
                     game.round.shuffle()
                 } label: {
                     Label("Shuffle", systemImage: "shuffle")
                 }
+                .disabled(pinSolved && round.solved.count == 5)
+                .accessibilityIdentifier("shuffle")
                 Spacer()
                 Button {
                     game.round.clear()
@@ -274,9 +212,7 @@ struct GameView: View {
             .labelStyle(ActionLabelStyle(compact: typeSize > .large))
             .frame(minHeight: 44)
             Button {
-                let cue = game.submit()
-                if cue != .miss { model.save(round) }
-                if audio { model.sound.play(cue) }
+                game.submit(sound: audio ? model.sound : nil) { model.save($0) }
             } label: {
                 Text("Submit")
             }
@@ -310,6 +246,7 @@ private struct TileFace: View {
     let selection: Int?
     let hint: Int?
     let solved: Bool
+    let pinned: Bool
     let height: CGFloat
     @Environment(\.accessibilityReduceMotion)
     private var reduced
@@ -317,7 +254,8 @@ private struct TileFace: View {
     private var pulse = false
 
     var body: some View {
-        let fill = selection.map { [Color.lime, .lilac, .punch, .lemon][$0] } ?? Color.panel
+        let base = pinned ? Color.panel.mix(with: .lime, by: 0.22) : Color.panel
+        let fill = selection.map { Color.fragmentColors[$0] } ?? base
         let shape = RoundedRectangle(cornerRadius: 17)
         Text(tile.uppercased()).font(.title3.weight(.medium)).tracking(0.5)
             .lineLimit(1).minimumScaleFactor(0.5)
@@ -374,9 +312,9 @@ private struct FoundWords: View {
                     ForEach(round.words.indices.reversed(), id: \.self) { index in
                         let word = round.words[index]
                         HStack {
-                            Text(word.joined(separator: " · ").uppercased())
+                            Text(word.joined().uppercased())
                             Spacer()
-                            Text("+\(Round.points(for: word))").foregroundStyle(.secondary)
+                            Text("+\(round.points(at: index))").foregroundStyle(.secondary)
                         }
                     }
                 }

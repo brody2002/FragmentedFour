@@ -7,6 +7,7 @@ extension Color {
     static let lime = Color(hex: 0xB5F961)
     static let lemon = Color(hex: 0xFFF539)
     static let lilac = Color(hex: 0xCCCFFF)
+    static let fragmentColors: [Color] = [.lime, .lilac, .punch, .lemon]
     static let violet = Color(hex: 0x9F59F8)
     static let paper = adaptive(0xF3F4F5, 0x242628)
     static let panel = adaptive(0xE1E4E7, 0x383B3E)

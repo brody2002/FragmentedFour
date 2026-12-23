@@ -3,16 +3,21 @@
 A word game for iPhone. Build words from 20 reusable tiles and find five hidden four-tile targets. The 25 original campaign boards are free. Fragment 4 Daily adds one shared puzzle each day.
 
 <p>
-  <img src="Docs/Home.png" width="30%" alt="Home with Pip the monkey holding four word fragments">
-  <img src="Docs/Hint.png" width="30%" alt="Dark board showing a hint for CR followed by OSS">
-  <img src="Docs/Levels.png" width="30%" alt="Light level selector with five levels per pack">
+  <img src="Docs/Home.png" width="23%" alt="Home with Pip the monkey holding four word fragments">
+  <img src="Docs/Hint.png" width="23%" alt="Dark board showing a hint for CR followed by OSS">
+  <img src="Docs/Pinned.png" width="23%" alt="SKATEBOARD pinned after a shuffle and SKATE scored with two of its tiles">
+  <img src="Docs/Levels.png" width="23%" alt="Light level selector with five levels per pack">
 </p>
 
 ## Play
 
 Tap one to four tiles in order, then submit. Tap a selected tile to remove it. Each sequence scores once. One, two, three and four tiles earn 1, 2, 4 and 8 points respectively. Reach 15 to open the next board or stay and work toward 100. Completing the five targets awards an extra 40 points once.
 
-**Hint** shows the first two pieces of an unsolved target. One dot comes first and two dots come second. Shuffle preserves the current selection. The options menu groups solved targets and restarts the current puzzle without relocking later levels.
+A successful submission plays one rising note per tile, then a final chime as the pieces join. **SK + ATE** gets two notes and a finish. **SK + ATE + BO + ARD** gets four and a finish. Tap a recent word or the word count to see the full list.
+
+**Pin solved words** is on by default. Four-tile targets line up at the bottom in the order you found them. Shuffle keeps those rows together and preserves your selection. You can still reuse every tile. Tap the pin to shuffle the whole board.
+
+**Hint** shows the first two pieces of an unsolved target. One dot comes first and two dots come second. The options menu lets you restart the current puzzle without relocking later levels.
 
 | Score | Rank |
 | ---: | --- |
@@ -41,7 +46,7 @@ Use SwiftLint 0.63.0 or a compatible release. The check script runs strict linti
 - **Domain** holds board generation primitives, scoring, rank thresholds and progress merge rules. It has no views or storage clients.
 - **Features** uses observable view models for app state and individual rounds. Views receive dependencies through initializers.
 - **Services** owns puzzle loading, Apple services, persistence and audio. The composition root retains a Swinject assembler and uses container scope for shared services. Tests pass overrides last in a fresh graph.
-- **Design** holds colors and reusable SwiftUI controls. Regenerate Pip and the four original audio cues with `swift Tools/MakeMascot.swift` and `python3 Tools/chimes.py` from this directory.
+- **Design** holds colors and reusable SwiftUI controls. Regenerate Pip and the audio cues with `swift Tools/MakeMascot.swift` and `python3 Tools/chimes.py` from this directory.
 
 ### Daily boards
 

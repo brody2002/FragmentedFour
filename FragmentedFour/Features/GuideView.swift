@@ -43,8 +43,12 @@ struct GuideView: View {
                 "Each board hides five four-tile targets. Solve the whole set for 40 extra points. Tap the word count to review your finds."
             )
             step(
+                "pin.fill", .sky, "Pin solved words",
+                "Solved targets line up at the bottom. Shuffle moves the other tiles. You can still play every tile. Tap the pin to switch this off."
+            )
+            step(
                 "lightbulb", .lilac, "Need a nudge?",
-                "Hint marks the first pair of an unsolved target. Start with the single dot, then the double dot. Shuffle for a fresh perspective."
+                "Hint marks the first pair of an unsolved target. Start with the single dot, then the double dot."
             )
             Divider()
             Text("Score ranks").font(.title2.weight(.medium))

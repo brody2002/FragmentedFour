@@ -36,6 +36,8 @@ final class PuzzleTests: XCTestCase {
         }
         XCTAssertEqual(round.score, 80)
         XCTAssertEqual(round.solved.count, 5)
+        round.shuffle()
+        XCTAssertEqual(round.order(), puzzle.targets.flatMap { $0 })
         round.showHint()
         XCTAssertTrue(round.hint.isEmpty)
         for first in puzzle.tiles {
@@ -69,8 +71,7 @@ final class PuzzleTests: XCTestCase {
         XCTAssertEqual(round.submit(), .scored(points: 8, target: true))
         round.showHint()
         XCTAssertEqual(round.hint, ["hap", "pi"])
-        round.group()
-        XCTAssertEqual(Array(round.order.prefix(4)), ["cr", "oss", "ro", "ad"])
+        XCTAssertEqual(Array(round.order().suffix(4)), ["cr", "oss", "ro", "ad"])
         for tile in ["cr", "oss", "ro", "ad"] { round.toggle(tile) }
         XCTAssertEqual(round.submit(), .duplicate)
         for tile in ["cr", "oss"] { round.toggle(tile) }
