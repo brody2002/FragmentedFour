@@ -108,9 +108,9 @@ private struct Hero: View {
                     .frame(width: unit * 2.55)
                     .rotationEffect(.degrees(-7)).offset(y: -unit * 0.45)
                 Image(systemName: "sparkle").font(.system(size: unit * 0.4))
-                    .foregroundStyle(Color.violet).offset(x: -unit * 1.55, y: -unit * 0.72)
+                    .foregroundStyle(Color.sky).offset(x: -unit * 1.55, y: -unit * 0.72)
                 Image(systemName: "sparkle").font(.system(size: unit * 0.23))
-                    .foregroundStyle(Color.punch).offset(x: unit * 1.4, y: -unit * 1.03)
+                    .foregroundStyle(Color.gold).offset(x: unit * 1.4, y: -unit * 1.03)
                 ForEach(0..<4, id: \.self) { index in
                     let distance = CGFloat(index) - 1.5
                     Text(["FR", "AG", "ME", "NT"][index])

@@ -2,7 +2,7 @@ import SwiftUI
 
 struct LevelsView: View {
     let model: AppModel
-    static let colors: [Color] = [.lime, .lilac, .punch, .lemon, Color(hex: 0x92DDF8)]
+    static let colors: [Color] = [.lime, .lilac, .punch, .lemon, .sky]
     static func packName(_ pack: Int) -> String {
         ["First light", "City beats", "High tide", "Night shift", "Outer space"][pack]
     }

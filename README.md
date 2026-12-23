@@ -24,7 +24,7 @@ Tap one to four tiles in order, then submit. Tap a selected tile to remove it. E
 | 80 | Stellar |
 | 100 | Supernova |
 
-The app follows system appearance, Dynamic Type and Reduce Motion. VoiceOver announces hints and results. Settings controls sound effects. There is no background music.
+The home and launch screens share the dark puzzle background. The rest of the app follows the device’s light or dark appearance. The app supports Dynamic Type and Reduce Motion. VoiceOver announces hints and results. Settings controls sound effects. There is no background music.
 
 ## Build and test
 

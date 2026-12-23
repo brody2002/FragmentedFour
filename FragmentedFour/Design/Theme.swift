@@ -2,14 +2,16 @@ import SwiftUI
 
 extension Color {
     static let ink = Color(hex: 0x100F15)
+    static let sky = Color(hex: 0x92DDF8)
+    static let gold = Color(hex: 0xFFBD45)
     static let punch = Color(hex: 0xFF8ABB)
     static let lime = Color(hex: 0xB5F961)
     static let lemon = Color(hex: 0xFFF539)
     static let lilac = Color(hex: 0xCCCFFF)
     static let violet = Color(hex: 0x9F59F8)
-    static let paper = adaptive(0xFBF9FD, 0x0B0A0D)
-    static let panel = adaptive(0xEEEAF2, 0x212025)
-    static let muted = adaptive(0x635F6B, 0xACA8B4)
+    static let paper = adaptive(0xF3F4F5, 0x242628)
+    static let panel = adaptive(0xE1E4E7, 0x383B3E)
+    static let muted = adaptive(0x5A6066, 0xB9BEC4)
     static let accentInk = adaptive(0x6630AA, 0xCBBCFF)
 
     init(hex: Int) {

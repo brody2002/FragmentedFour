@@ -381,6 +381,7 @@ private struct FoundWords: View {
                     }
                 }
             }
+            .scrollContentBackground(.hidden).background(Color.paper)
             .navigationTitle("Words found").navigationBarTitleDisplayMode(.inline)
             .toolbar { Button("Done") { dismiss() } }
         }
