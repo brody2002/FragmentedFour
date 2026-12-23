@@ -3,7 +3,6 @@ import SwiftUI
 extension Color {
     static let ink = Color(hex: 0x100F15)
     static let sky = Color(hex: 0x92DDF8)
-    static let gold = Color(hex: 0xFFBD45)
     static let punch = Color(hex: 0xFF8ABB)
     static let lime = Color(hex: 0xB5F961)
     static let lemon = Color(hex: 0xFFF539)

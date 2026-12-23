@@ -4,7 +4,7 @@ import AppKit
 let size = 1024
 let base = "FragmentedFour/Assets.xcassets/"
 let ink = 0x120F19
-let gold = 0xFFBD45
+let pink = 0xFF8ABA
 let lemon = 0xFBF535
 let sky = 0x92DDF8
 
@@ -43,7 +43,7 @@ func draw(icon: Bool) throws {
     }
     for x in [CGFloat(76), 710] {
         oval(x, 419, 238, 238, ink)
-        oval(x + 48, 468, 142, 142, gold)
+        oval(x + 48, 468, 142, 142, pink)
     }
     oval(172, 171, 680, 690, ink)
     oval(233, 308, 320, 362, lemon)
@@ -63,7 +63,7 @@ func draw(icon: Bool) throws {
         context.rotate(by: angle)
         let rect = CGRect(x: -26, y: -145, width: 52, height: 132)
         context.addPath(CGPath(roundedRect: rect, cornerWidth: 26, cornerHeight: 26, transform: nil))
-        context.setFillColor(color(angle < 0 ? gold : sky))
+        context.setFillColor(color(angle < 0 ? pink : sky))
         context.fillPath()
         context.restoreGState()
     }
