@@ -87,8 +87,6 @@ private struct AppRoot: View {
                 .background(Color.paper)
             }
         }
-        // Keep the splash and home on the dark puzzle palette. Other screens follow the device.
-        .preferredColorScheme(model.path.isEmpty ? .dark : nil)
         .alert(
             "Fragment 4", isPresented: Binding(get: { model.status != nil }, set: { if !$0 { model.status = nil } })
         ) {

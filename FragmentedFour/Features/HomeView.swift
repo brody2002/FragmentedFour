@@ -111,7 +111,7 @@ private struct Hero: View {
                 Image(systemName: "sparkle").font(.system(size: unit * 0.4))
                     .foregroundStyle(Color.coreBlue).offset(x: -unit * 1.55, y: -unit * 0.72)
                 Image(systemName: "sparkle").font(.system(size: unit * 0.23))
-                    .foregroundStyle(Color.white).offset(x: unit * 1.4, y: -unit * 1.03)
+                    .foregroundStyle(.primary).offset(x: unit * 1.4, y: -unit * 1.03)
                 ForEach(0..<4, id: \.self) { index in
                     let distance = CGFloat(index) - 1.5
                     LetterTile(letters: ["fr", "ag", "me", "nt"][index], size: unit * 1.02)

@@ -7,7 +7,7 @@ extension Color {
     static let darkBlue = Color(hex: 0x003CE2)
     static let tileBlue = Color(hex: 0x006ACA)
     static let accentInk = adaptive(0x004AC3, 0x33ACFF)
-    static let paper = adaptive(0xF3F4F5, 0x242628)
+    static let paper = Color("LaunchBackground")
     static let panel = adaptive(0xE1E4E7, 0x383B3E)
     static let muted = adaptive(0x5A6066, 0xB9BEC4)
 
