@@ -60,7 +60,6 @@ struct SettingsView: View {
                 LabeledContent("App version", value: version)
             }
         }
-        .tint(Color.accentInk)
         .navigationTitle("Settings")
         .scrollContentBackground(.hidden).background(Color.paper)
         .navigationDestination(isPresented: $support) {
