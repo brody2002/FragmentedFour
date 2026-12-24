@@ -40,7 +40,7 @@ struct HomeView: View {
                         model.openDaily()
                     } label: {
                         row(
-                            "Daily puzzle", detail: dailyDetail, symbol: "sun.max.fill", color: .trophyYellow,
+                            "Daily puzzle", detail: dailyDetail, symbol: "sun.max.fill", highlighted: true,
                             locked: !model.access.allows(.now))
                     }
                     .accessibilityIdentifier("daily")
@@ -48,7 +48,7 @@ struct HomeView: View {
                     NavigationLink(value: Route.levels) {
                         row(
                             "Level packs", detail: "\(model.book.completed) of 25 complete",
-                            symbol: "square.stack.3d.up.fill", color: .coreBlue)
+                            symbol: "square.stack.3d.up.fill")
                     }
                     .accessibilityIdentifier("levels")
                 }
@@ -81,10 +81,10 @@ struct HomeView: View {
     }
 
     private func row(
-        _ title: String, detail: String, symbol: String, color: Color, locked: Bool = false
+        _ title: String, detail: String, symbol: String, highlighted: Bool = false, locked: Bool = false
     ) -> some View {
         HStack(spacing: 16) {
-            Emblem(symbol: symbol, color: color)
+            Emblem(symbol: symbol, highlighted: highlighted)
             VStack(alignment: .leading, spacing: 4) {
                 Text(title).font(.headline)
                 Text(detail).font(.subheadline).foregroundStyle(Color.muted)

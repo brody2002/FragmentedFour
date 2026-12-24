@@ -1,12 +1,11 @@
 import SwiftUI
 
 extension Color {
-    static let ink = Color(hex: 0x100F15)
+    static let ink = Color(hex: 0x071831)
     // The original Fragment 4 palette. Small text needs a darker blue on light surfaces.
     static let coreBlue = Color(hex: 0x0099FF)
     static let darkBlue = Color(hex: 0x003CE2)
     static let tileBlue = Color(hex: 0x006ACA)
-    static let trophyYellow = Color(hex: 0xFFCC00)
     static let accentInk = adaptive(0x004AC3, 0x33ACFF)
     static let paper = adaptive(0xF3F4F5, 0x242628)
     static let panel = adaptive(0xE1E4E7, 0x383B3E)
@@ -31,13 +30,13 @@ extension Color {
 extension Rank {
     var color: Color {
         switch self {
-        case .spark: .accentInk
-        case .tempo: .adaptive(0x006778, 0x32D5F6)
-        case .flow: .adaptive(0x027267, 0x64E8C3)
-        case .blaze: .adaptive(0xA53611, 0xFF996E)
-        case .electric: .adaptive(0x873EB0, 0xCB93FF)
-        case .stellar: .adaptive(0xA5195A, 0xFF8ABB)
-        case .supernova: .adaptive(0x755300, 0xFFCC00)
+        case .spark: .adaptive(0x455E77, 0x98AFC7)
+        case .tempo: .adaptive(0x236399, 0x579DF4)
+        case .flow: .accentInk
+        case .blaze: .adaptive(0x0041B5, 0x39BCFF)
+        case .electric: .adaptive(0x0035A3, 0x51CFFF)
+        case .stellar: .adaptive(0x002879, 0x94E2FF)
+        case .supernova: .adaptive(0x071831, 0xFFFFFF)
         }
     }
 }
@@ -92,13 +91,13 @@ struct PrimaryAction: ButtonStyle {
 
 struct Emblem: View {
     let symbol: String
-    var color: Color = .coreBlue
+    var highlighted = false
     var body: some View {
         Image(systemName: symbol)
             .font(.system(size: 21, weight: .semibold))
-            .foregroundStyle(Color.ink)
+            .foregroundStyle(highlighted ? Color.white : Color.ink)
             .frame(width: 44, height: 44)
-            .background(color, in: .rect(cornerRadius: 14))
+            .background(highlighted ? Color.darkBlue : Color.coreBlue, in: .rect(cornerRadius: 14))
             .rotationEffect(.degrees(-7))
             .accessibilityHidden(true)
     }

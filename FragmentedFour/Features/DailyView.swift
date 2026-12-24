@@ -18,8 +18,8 @@ struct DailyView: View {
             VStack(spacing: 20) {
                 Image(systemName: "sun.max.fill")
                     .font(.system(size: 58, weight: .medium))
-                    .foregroundStyle(Color.ink)
-                    .frame(width: 112, height: 112).background(Color.trophyYellow, in: Circle())
+                    .foregroundStyle(.white)
+                    .frame(width: 112, height: 112).background(Color.darkBlue, in: Circle())
                     .accessibilityHidden(true)
                 Text("Fragment 4 Daily").font(.largeTitle.weight(.medium)).tracking(-1)
                 Text("A fresh puzzle every day at midnight UTC. Everyone plays the same board, even offline.")

@@ -29,7 +29,7 @@ Each fragment lands on a rising note. A final chime marks the completed word. **
 | 80 | Stellar |
 | 100 | Supernova |
 
-The raised blue tiles on Home come from the first Fragment 4 icon. The original blues (`#0099FF` and `#003CE2`) highlight playable actions and selections. The home and launch screens share the charcoal puzzle background. The rest of the app follows the device’s light or dark appearance. The app supports Dynamic Type and Reduce Motion. VoiceOver announces hints and results. Settings controls sound effects. There is no background music.
+The raised blue tiles on Home come from the first Fragment 4 icon. The original blues (`#0099FF` and `#003CE2`) highlight playable actions and selections. Pip pairs navy and white with cobalt accents. The score colors progress from slate through blue to white in dark mode and deepen to navy in light mode. The home and launch screens share the charcoal puzzle background. The rest of the app follows the device’s light or dark appearance. The app supports Dynamic Type and Reduce Motion. VoiceOver announces hints and results. Settings controls sound effects. There is no background music.
 
 ## Build and test
 

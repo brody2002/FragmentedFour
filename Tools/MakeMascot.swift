@@ -4,10 +4,9 @@ import AppKit
 let size = 1024
 let base = "FragmentedFour/Assets.xcassets/"
 let coreBlue = 0x0099FF
-let ink = 0x120F19
-let pink = 0xFF8ABA
-let lemon = 0xFBF535
-let sky = 0x92DDF8
+let ink = 0x071831
+let cobalt = 0x003CE2
+let white = 0xFFFFFF
 
 func draw(icon: Bool) throws {
     let alpha = icon ? CGImageAlphaInfo.noneSkipLast : .premultipliedLast
@@ -44,15 +43,15 @@ func draw(icon: Bool) throws {
     }
     for x in [CGFloat(76), 710] {
         oval(x, 419, 238, 238, ink)
-        oval(x + 48, 468, 142, 142, pink)
+        oval(x + 48, 468, 142, 142, cobalt)
     }
     oval(172, 171, 680, 690, ink)
-    oval(233, 308, 320, 362, lemon)
-    oval(471, 308, 320, 362, lemon)
-    oval(275, 479, 474, 322, lemon)
+    oval(233, 308, 320, 362, white)
+    oval(471, 308, 320, 362, white)
+    oval(275, 479, 474, 322, white)
     for x in [CGFloat(353), 597] {
         oval(x, 425, 74, 112, ink)
-        oval(x + 8, 437, 23, 29, 0xFFFFFF)
+        oval(x + 8, 437, 23, 29, white)
     }
     oval(467, 562, 30, 32, ink)
     oval(527, 562, 30, 32, ink)
@@ -64,7 +63,7 @@ func draw(icon: Bool) throws {
         context.rotate(by: angle)
         let rect = CGRect(x: -26, y: -145, width: 52, height: 132)
         context.addPath(CGPath(roundedRect: rect, cornerWidth: 26, cornerHeight: 26, transform: nil))
-        context.setFillColor(color(angle < 0 ? pink : sky))
+        context.setFillColor(color(angle < 0 ? cobalt : white))
         context.fillPath()
         context.restoreGState()
     }
