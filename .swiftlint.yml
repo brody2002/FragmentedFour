@@ -1,0 +1,12 @@
+included:
+  - FragmentedFour
+  - FragmentedFourTests
+  - FragmentedFourUITests
+disabled_rules:
+  - line_length
+  - nesting
+  - function_body_length
+  - todo
+identifier_name:
+  min_length: 2
+  excluded: [x, y, id]
