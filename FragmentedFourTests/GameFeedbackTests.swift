@@ -5,7 +5,16 @@ import XCTest
 @MainActor
 private final class SoundLog: PlayingSounds {
     var played: [Cue] = []
+    var scheduled: [WordRhythm] = []
+    var cancelled: [UUID] = []
     func play(_ cue: Cue) { played.append(cue) }
+
+    func schedule(_ rhythm: WordRhythm, id: UUID) -> ContinuousClock.Instant {
+        scheduled.append(rhythm)
+        return .now
+    }
+
+    func cancel(_ id: UUID) { cancelled.append(id) }
 }
 
 final class GameFeedbackTests: XCTestCase {
@@ -31,13 +40,22 @@ final class GameFeedbackTests: XCTestCase {
             game.submit(sound: sound) { _ in saves += 1 }
             XCTAssertEqual(saves, 1)
             XCTAssertTrue(game.displayedRound.words.isEmpty)
-            await game.playSubmission(sound: sound) { _ in
-                let joined = sound.played.count == cues.count
-                XCTAssertEqual(game.submission?.beat, min(sound.played.count, pieces.count))
+            let move = try XCTUnwrap(game.submission)
+            var deadlines: [ContinuousClock.Instant] = []
+            await game.playSubmission(sound: sound) { deadline in
+                let origin = try XCTUnwrap(game.submission?.start)
+                let joined = !deadlines.isEmpty
+                let offset = joined ? move.rhythm.end : move.rhythm.finish.time
+                XCTAssertEqual(deadline, origin + .seconds(offset))
                 XCTAssertEqual(game.submission?.joined, joined)
                 XCTAssertEqual(game.displayedRound.words, joined ? [pieces] : [])
+                deadlines.append(deadline)
             }
-            XCTAssertEqual(sound.played, cues)
+            XCTAssertEqual(deadlines.count, 2)
+            XCTAssertEqual(sound.scheduled.count, 1)
+            let rhythm = try XCTUnwrap(sound.scheduled.first)
+            XCTAssertEqual(rhythm.fragments.map(\.cue) + [rhythm.finish.cue], cues)
+            XCTAssertEqual(sound.cancelled, [move.id])
             XCTAssertNil(game.submission)
             XCTAssertEqual(game.displayedRound.score, Round.points(for: pieces))
             XCTAssertEqual(game.round.solved.count, cues.last == .complete ? 1 : 0)
@@ -71,9 +89,28 @@ final class GameFeedbackTests: XCTestCase {
         game.submit(sound: sound) { _ in }
         await game.playSubmission(sound: sound) { _ in throw CancellationError() }
         XCTAssertNil(game.submission)
-        XCTAssertEqual(sound.played, [.first])
+        XCTAssertEqual(sound.scheduled.count, 1)
+        XCTAssertEqual(sound.cancelled.count, 1)
         XCTAssertEqual(game.displayedRound.score, 2)
         XCTAssertNil(game.milestone)
+    }
+
+    func testFragmentsTravelBeforeContactAndLandOnTheirScheduledNotes() {
+        let rhythm = WordRhythm(count: 4, target: true)
+        let notes = rhythm.fragments
+        for (index, note) in notes.enumerated() {
+            let previous = index == 0 ? 0 : notes[index - 1].time
+            XCTAssertEqual(rhythm.approach(index, at: previous), 0, accuracy: 0.001)
+            let halfway = rhythm.approach(index, at: note.time - 0.06)
+            XCTAssertGreaterThan(halfway, 0)
+            XCTAssertLessThan(halfway, 1)
+            XCTAssertEqual(rhythm.approach(index, at: note.time), 1)
+            XCTAssertEqual(rhythm.approach(index, at: rhythm.finish.time), 1)
+        }
+        let short = notes[2].time - notes[1].time
+        XCTAssertGreaterThan(notes[1].time - notes[0].time, short)
+        XCTAssertGreaterThan(notes[3].time - notes[2].time, short)
+        XCTAssertGreaterThan(rhythm.finish.time, notes[3].time)
     }
 
     func testPinsInDiscoveryOrderAfterShuffleAndRestore() throws {

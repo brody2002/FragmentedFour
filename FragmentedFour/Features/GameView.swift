@@ -39,7 +39,7 @@ struct GameView: View {
                 VStack(spacing: compact ? 6 : 16) {
                     scoreHeader
                     Spacer(minLength: 0)
-                    WordComposition(game: game) { showWords = true }
+                    WordComposition(game: game)
                     grid(compact: compact)
                         .allowsHitTesting(game.submission == nil)
                     actions
@@ -67,6 +67,7 @@ struct GameView: View {
                     Label("Pin solved words", systemImage: pinSolved ? "pin.fill" : "pin")
                 }
                 .toggleStyle(.button)
+                .tint(Color.coreBlue)
                 .accessibilityIdentifier("pinSolved")
                 .disabled(game.submission != nil)
             }
@@ -178,7 +179,7 @@ struct GameView: View {
                 .accessibilityIdentifier("tile-\(tile)")
             }
         }
-        .animation(reduceMotion ? nil : .easeInOut(duration: 0.26), value: order)
+        .animation(reduceMotion ? nil : .smooth(duration: 0.32, extraBounce: 0.04), value: order)
     }
 
     private var actions: some View {
@@ -208,6 +209,7 @@ struct GameView: View {
             }
             .font(.subheadline.weight(.medium))
             .buttonStyle(.borderless)
+            .tint(Color.accentInk)
             .controlSize(.large)
             .labelStyle(ActionLabelStyle(compact: typeSize > .large))
             .frame(minHeight: 44)
@@ -217,7 +219,6 @@ struct GameView: View {
                 Text("Submit")
             }
             .buttonStyle(PrimaryAction())
-            .opacity(round.selection.isEmpty ? 0.45 : 1)
             .disabled(round.selection.isEmpty).accessibilityIdentifier("submit")
         }
     }
@@ -254,31 +255,37 @@ private struct TileFace: View {
     private var pulse = false
 
     var body: some View {
-        let base = pinned ? Color.panel.mix(with: .lime, by: 0.22) : Color.panel
-        let fill = selection.map { Color.fragmentColors[$0] } ?? base
+        let base = pinned ? Color.paper : Color.panel
+        let fill = selection == nil ? base : Color.tileBlue
         let shape = RoundedRectangle(cornerRadius: 17)
         Text(tile.uppercased()).font(.title3.weight(.medium)).tracking(0.5)
             .lineLimit(1).minimumScaleFactor(0.5)
             .padding(.horizontal, 5)
             .frame(maxWidth: .infinity, minHeight: height)
             .background(fill, in: shape)
+            .overlay {
+                if pinned && selection == nil {
+                    shape.strokeBorder(Color.coreBlue, lineWidth: 1.5)
+                }
+            }
             .overlay(alignment: .topTrailing) {
                 if let selection {
                     Text("\(selection + 1)").font(.caption2.bold()).padding(.trailing, 7).padding(.top, 2)
                 } else if solved {
-                    Image(systemName: "checkmark").font(.caption2.bold()).padding(6)
+                    Image(systemName: "checkmark").font(.caption2.bold()).foregroundStyle(Color.accentInk).padding(
+                        6)
                 }
             }
-            .foregroundStyle(selection == nil ? Color.primary : Color.ink)
+            .foregroundStyle(selection == nil ? Color.primary : Color.white)
             .overlay {
                 if let hint {
-                    shape.stroke(Color.violet, lineWidth: 3)
+                    shape.stroke(Color.coreBlue, lineWidth: 3)
                         .shadow(
-                            color: .violet.opacity(reduced || pulse ? 1 : 0.5), radius: reduced || pulse ? 9 : 2
+                            color: .coreBlue.opacity(reduced || pulse ? 1 : 0.5), radius: reduced || pulse ? 9 : 2
                         )
                         .overlay(alignment: .bottom) {
                             Text(hint == 0 ? "•" : "••").font(.caption.bold()).foregroundStyle(
-                                selection == nil ? Color.accentInk : Color.ink)
+                                selection == nil ? Color.accentInk : Color.white)
                         }
                         .onAppear { pulse = true }
                         .onDisappear { pulse = false }
@@ -301,6 +308,7 @@ private struct FoundWords: View {
                         let target = round.puzzle.targets[index]
                         if round.solved.contains(target) {
                             Label(target.joined().capitalized, systemImage: "checkmark.circle.fill")
+                                .foregroundStyle(Color.accentInk)
                         } else {
                             Text("Target \(index + 1) · \(target.joined().count) letters").foregroundStyle(
                                 .secondary)

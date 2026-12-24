@@ -19,7 +19,7 @@ struct DailyView: View {
                 Image(systemName: "sun.max.fill")
                     .font(.system(size: 58, weight: .medium))
                     .foregroundStyle(Color.ink)
-                    .frame(width: 112, height: 112).background(Color.lemon, in: Circle())
+                    .frame(width: 112, height: 112).background(Color.trophyYellow, in: Circle())
                     .accessibilityHidden(true)
                 Text("Fragment 4 Daily").font(.largeTitle.weight(.medium)).tracking(-1)
                 Text("A fresh puzzle every day at midnight UTC. Everyone plays the same board, even offline.")
@@ -30,7 +30,7 @@ struct DailyView: View {
                     Button("Play today’s puzzle") {
                         model.path.removeLast()
                         model.openDaily()
-                    }.buttonStyle(PrimaryAction(background: .lemon))
+                    }.buttonStyle(PrimaryAction())
                     Button("Manage subscription") { manage = true }
                 } else {
                     if let price {
@@ -40,7 +40,7 @@ struct DailyView: View {
                         )
                         .font(.subheadline).foregroundStyle(Color.muted)
                         Button("Subscribe · \(price) / month") { Task { await purchase(restore: false) } }
-                            .buttonStyle(PrimaryAction(background: .lemon)).disabled(busy)
+                            .buttonStyle(PrimaryAction()).disabled(busy)
                     } else if !busy {
                         Button("Retry price") { Task { await load() } }.buttonStyle(.bordered)
                     }

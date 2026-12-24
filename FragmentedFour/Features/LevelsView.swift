@@ -2,7 +2,6 @@ import SwiftUI
 
 struct LevelsView: View {
     let model: AppModel
-    static let colors: [Color] = [.lime, .lilac, .punch, .lemon, .sky]
     static func packName(_ pack: Int) -> String {
         ["First light", "City beats", "High tide", "Night shift", "Outer space"][pack]
     }
@@ -15,10 +14,11 @@ struct LevelsView: View {
             ForEach(0..<5, id: \.self) { pack in
                 let start = pack * 5 + 1
                 VStack(spacing: 0) {
+                    let open = start <= model.book.next
                     HStack {
                         Text("0\(pack + 1)").font(.subheadline.bold()).monospacedDigit()
-                            .foregroundStyle(Color.ink).padding(10)
-                            .background(Self.colors[pack], in: .circle)
+                            .foregroundStyle(open ? Color.ink : Color.muted).padding(10)
+                            .background(open ? Color.coreBlue : Color.panel, in: .circle)
                         Text(Self.packName(pack)).font(.title2.weight(.medium))
                         Spacer()
                         Text("\(max(0, min(5, model.book.completed - pack * 5)))/5").foregroundStyle(Color.muted)
@@ -49,6 +49,7 @@ struct LevelsView: View {
                     Text("\(score) pts").foregroundStyle(Rank.at(score).color)
                 }
                 Image(systemName: locked ? "lock" : record.passed ? "checkmark.circle.fill" : "arrow.right")
+                    .foregroundStyle(locked ? Color.muted : Color.accentInk)
                     .accessibilityLabel(locked ? "Locked" : record.passed ? "Completed" : "Play")
             }
             .foregroundStyle(locked ? Color.muted : Color.primary)

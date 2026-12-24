@@ -2,17 +2,15 @@ import SwiftUI
 
 extension Color {
     static let ink = Color(hex: 0x100F15)
-    static let sky = Color(hex: 0x92DDF8)
-    static let punch = Color(hex: 0xFF8ABB)
-    static let lime = Color(hex: 0xB5F961)
-    static let lemon = Color(hex: 0xFFF539)
-    static let lilac = Color(hex: 0xCCCFFF)
-    static let fragmentColors: [Color] = [.lime, .lilac, .punch, .lemon]
-    static let violet = Color(hex: 0x9F59F8)
+    // The original Fragment 4 palette. Small text needs a darker blue on light surfaces.
+    static let coreBlue = Color(hex: 0x0099FF)
+    static let darkBlue = Color(hex: 0x003CE2)
+    static let tileBlue = Color(hex: 0x006ACA)
+    static let trophyYellow = Color(hex: 0xFFCC00)
+    static let accentInk = adaptive(0x004AC3, 0x33ACFF)
     static let paper = adaptive(0xF3F4F5, 0x242628)
     static let panel = adaptive(0xE1E4E7, 0x383B3E)
     static let muted = adaptive(0x5A6066, 0xB9BEC4)
-    static let accentInk = adaptive(0x6630AA, 0xCBBCFF)
 
     init(hex: Int) {
         self.init(
@@ -33,14 +31,36 @@ extension Color {
 extension Rank {
     var color: Color {
         switch self {
-        case .spark: .adaptive(0x5A527D, 0xCCCFFF)
-        case .tempo: .adaptive(0x26569C, 0x85BCFF)
+        case .spark: .accentInk
+        case .tempo: .adaptive(0x006778, 0x32D5F6)
         case .flow: .adaptive(0x027267, 0x64E8C3)
         case .blaze: .adaptive(0xA53611, 0xFF996E)
         case .electric: .adaptive(0x873EB0, 0xCB93FF)
         case .stellar: .adaptive(0xA5195A, 0xFF8ABB)
-        case .supernova: .adaptive(0x755300, 0xFFF539)
+        case .supernova: .adaptive(0x755300, 0xFFCC00)
         }
+    }
+}
+
+// The original icon used raised blue tiles with white, rounded lettering.
+struct LetterTile: View {
+    let letters: String
+    let size: CGFloat
+
+    var body: some View {
+        let shape = RoundedRectangle(cornerRadius: size * 0.22)
+        let edge = size * 0.055
+        Text(letters)
+            .font(.system(size: size * (letters.count == 1 ? 0.62 : 0.42), weight: .bold, design: .rounded))
+            .foregroundStyle(.white)
+            .frame(width: size, height: size)
+            .background(
+                LinearGradient(colors: [.coreBlue, .tileBlue], startPoint: .top, endPoint: .bottom), in: shape
+            )
+            .background { shape.fill(Color.darkBlue).offset(y: edge) }
+            .overlay {
+                shape.stroke(Color.paper, lineWidth: size * 0.035).offset(y: edge / 2).scaleEffect(y: 1.055)
+            }
     }
 }
 
@@ -48,8 +68,7 @@ struct Wordmark: View {
     var body: some View {
         HStack(spacing: 5) {
             Text("Fragment").font(.title3.weight(.semibold)).tracking(-0.6)
-            Text("4").font(.headline.weight(.heavy)).foregroundStyle(Color.ink)
-                .frame(minWidth: 26, minHeight: 26).background(Color.lime, in: .rect(cornerRadius: 7))
+            LetterTile(letters: "4", size: 30)
                 .rotationEffect(.degrees(9))
         }
         .accessibilityElement(children: .ignore).accessibilityLabel("Fragment 4")
@@ -57,14 +76,15 @@ struct Wordmark: View {
 }
 
 struct PrimaryAction: ButtonStyle {
-    var background: Color = .lime
+    @Environment(\.isEnabled)
+    private var enabled
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.headline).foregroundStyle(Color.ink)
+            .font(.headline).foregroundStyle(enabled ? Color.ink : Color.muted)
             .padding(.horizontal, 16).padding(.vertical, 15)
             .frame(maxWidth: .infinity, minHeight: 54)
-            .background(background, in: Capsule())
+            .background(enabled ? Color.coreBlue : Color.panel, in: Capsule())
             .opacity(configuration.isPressed ? 0.65 : 1)
             .contentShape(Capsule())
     }
@@ -72,7 +92,7 @@ struct PrimaryAction: ButtonStyle {
 
 struct Emblem: View {
     let symbol: String
-    let color: Color
+    var color: Color = .coreBlue
     var body: some View {
         Image(systemName: symbol)
             .font(.system(size: 21, weight: .semibold))

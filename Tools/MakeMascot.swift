@@ -3,6 +3,7 @@ import AppKit
 
 let size = 1024
 let base = "FragmentedFour/Assets.xcassets/"
+let coreBlue = 0x0099FF
 let ink = 0x120F19
 let pink = 0xFF8ABA
 let lemon = 0xFBF535
@@ -35,7 +36,7 @@ func draw(icon: Bool) throws {
         context.strokePath()
     }
     if icon {
-        context.setFillColor(color(0xB5F961))
+        context.setFillColor(color(coreBlue))
         context.fill(CGRect(x: 0, y: 0, width: 1024, height: 1024))
     } else {
         context.translateBy(x: -66, y: -66)

@@ -3,7 +3,7 @@
 A word game for iPhone. Build words from 20 reusable tiles and find five hidden four-tile targets. The 25 original campaign boards are free. Fragment 4 Daily adds one shared puzzle each day.
 
 <p>
-  <img src="Docs/Home.png" width="23%" alt="Home with Pip the monkey holding four word fragments">
+  <img src="Docs/Home.png" width="23%" alt="Pip holding the original four blue letter tiles">
   <img src="Docs/Hint.png" width="23%" alt="Dark board showing a hint for CR followed by OSS">
   <img src="Docs/Pinned.png" width="23%" alt="SKATEBOARD pinned after a shuffle and SKATE scored with two of its tiles">
   <img src="Docs/Levels.png" width="23%" alt="Light level selector with five levels per pack">
@@ -13,7 +13,7 @@ A word game for iPhone. Build words from 20 reusable tiles and find five hidden 
 
 Tap one to four tiles in order, then submit. Tap a selected tile to remove it. Each sequence scores once. One, two, three and four tiles earn 1, 2, 4 and 8 points respectively. Reach 15 to open the next board or stay and work toward 100. Completing the five targets awards an extra 40 points once.
 
-A successful submission plays one rising note per tile, then a final chime as the pieces join. **SK + ATE** gets two notes and a finish. **SK + ATE + BO + ARD** gets four and a finish. Tap a recent word or the word count to see the full list.
+Each fragment lands on a rising note. A final chime marks the completed word. **SK + ATE** gets two notes and a finish. **SK + ATE + BO + ARD** gets four and a finish. Tap the word count to review your finds and points.
 
 **Pin solved words** is on by default. Four-tile targets line up at the bottom in the order you found them. Shuffle keeps those rows together and preserves your selection. You can still reuse every tile. Tap the pin to shuffle the whole board.
 
@@ -29,7 +29,7 @@ A successful submission plays one rising note per tile, then a final chime as th
 | 80 | Stellar |
 | 100 | Supernova |
 
-The home and launch screens share the dark puzzle background. The rest of the app follows the device’s light or dark appearance. The app supports Dynamic Type and Reduce Motion. VoiceOver announces hints and results. Settings controls sound effects. There is no background music.
+The raised blue tiles on Home come from the first Fragment 4 icon. The original blues (`#0099FF` and `#003CE2`) highlight playable actions and selections. The home and launch screens share the charcoal puzzle background. The rest of the app follows the device’s light or dark appearance. The app supports Dynamic Type and Reduce Motion. VoiceOver announces hints and results. Settings controls sound effects. There is no background music.
 
 ## Build and test
 

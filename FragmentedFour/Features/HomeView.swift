@@ -40,7 +40,7 @@ struct HomeView: View {
                         model.openDaily()
                     } label: {
                         row(
-                            "Daily puzzle", detail: dailyDetail, symbol: "sun.max.fill", color: .lemon,
+                            "Daily puzzle", detail: dailyDetail, symbol: "sun.max.fill", color: .trophyYellow,
                             locked: !model.access.allows(.now))
                     }
                     .accessibilityIdentifier("daily")
@@ -48,7 +48,7 @@ struct HomeView: View {
                     NavigationLink(value: Route.levels) {
                         row(
                             "Level packs", detail: "\(model.book.completed) of 25 complete",
-                            symbol: "square.stack.3d.up.fill", color: .lilac)
+                            symbol: "square.stack.3d.up.fill", color: .coreBlue)
                     }
                     .accessibilityIdentifier("levels")
                 }
@@ -80,8 +80,9 @@ struct HomeView: View {
         return model.book[model.today].passed ? "Cleared today" : "Today’s challenge"
     }
 
-    private func row(_ title: String, detail: String, symbol: String, color: Color, locked: Bool = false)
-        -> some View {
+    private func row(
+        _ title: String, detail: String, symbol: String, color: Color, locked: Bool = false
+    ) -> some View {
         HStack(spacing: 16) {
             Emblem(symbol: symbol, color: color)
             VStack(alignment: .leading, spacing: 4) {
@@ -108,19 +109,12 @@ private struct Hero: View {
                     .frame(width: unit * 2.55)
                     .rotationEffect(.degrees(-7)).offset(y: -unit * 0.45)
                 Image(systemName: "sparkle").font(.system(size: unit * 0.4))
-                    .foregroundStyle(Color.sky).offset(x: -unit * 1.55, y: -unit * 0.72)
+                    .foregroundStyle(Color.coreBlue).offset(x: -unit * 1.55, y: -unit * 0.72)
                 Image(systemName: "sparkle").font(.system(size: unit * 0.23))
-                    .foregroundStyle(Color.punch).offset(x: unit * 1.4, y: -unit * 1.03)
+                    .foregroundStyle(Color.white).offset(x: unit * 1.4, y: -unit * 1.03)
                 ForEach(0..<4, id: \.self) { index in
                     let distance = CGFloat(index) - 1.5
-                    Text(["FR", "AG", "ME", "NT"][index])
-                        .font(.system(size: unit * 0.34, weight: .semibold, design: .rounded))
-                        .foregroundStyle(Color.ink)
-                        .frame(width: unit * 1.02, height: unit * 1.02)
-                        .background(
-                            [Color.punch, .lemon, .lilac, .lime][index], in: .rect(cornerRadius: unit * 0.23)
-                        )
-                        .overlay(RoundedRectangle(cornerRadius: unit * 0.23).stroke(Color.paper, lineWidth: 3))
+                    LetterTile(letters: ["fr", "ag", "me", "nt"][index], size: unit * 1.02)
                         .rotationEffect(.degrees(distance * 11))
                         .offset(x: distance * unit * 0.91, y: unit * (0.72 + distance * distance * 0.115))
                 }

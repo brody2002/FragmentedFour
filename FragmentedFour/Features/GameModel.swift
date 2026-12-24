@@ -8,7 +8,8 @@ final class GameModel {
         let before: Round
         let points: Int
         let target: Bool
-        var beat = 0
+        let rhythm: WordRhythm
+        var start: ContinuousClock.Instant?
         var joined = false
     }
 
@@ -55,7 +56,9 @@ final class GameModel {
             notice = "Already found"
         case .scored(let points, let target):
             notice = ""
-            submission = Submission(before: before, points: points, target: target)
+            submission = Submission(
+                before: before, points: points, target: target,
+                rhythm: WordRhythm(count: before.selection.count, target: target))
             save(round)
             return
         }
@@ -65,26 +68,25 @@ final class GameModel {
 
     func playSubmission(
         sound: PlayingSounds?,
-        pause: (Duration) async throws -> Void = { try await Task.sleep(for: $0) }
+        waitUntil: (ContinuousClock.Instant) async throws -> Void = {
+            try await Task.sleep(until: $0, clock: .continuous)
+        }
     ) async {
-        guard let move = submission else { return }
+        guard let move = submission, move.start == nil, !Task.isCancelled else { return }
         defer {
+            sound?.cancel(move.id)
             if submission?.id == move.id { submission = nil }
         }
+        let start = await sound?.schedule(move.rhythm, id: move.id) ?? .now
+        guard submission?.id == move.id, !Task.isCancelled else { return }
+        submission?.start = start
         do {
-            for (index, cue) in Cue.fragments.prefix(move.before.selection.count).enumerated() {
-                guard submission?.id == move.id, !Task.isCancelled else { return }
-                submission?.beat = index + 1
-                sound?.play(cue)
-                try await pause(.milliseconds(165))
-            }
+            try await waitUntil(start + .seconds(move.rhythm.finish.time))
             guard submission?.id == move.id, !Task.isCancelled else { return }
             submission?.joined = true
-            sound?.play(move.target ? .complete : .confirm)
             let word = move.before.selection.joined()
             AccessibilityNotification.Announcement("\(word), plus \(move.points) points").post()
-            // Let the tiles settle before accepting input or presenting the level alert.
-            try await pause(.milliseconds(420))
+            try await waitUntil(start + .seconds(move.rhythm.end))
         } catch {
             return
         }

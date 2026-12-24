@@ -19,6 +19,14 @@ final class PlayTests: XCTestCase {
     }
 
     @MainActor
+    private func waitForSubmission(_ app: XCUIApplication, points: Int) {
+        XCTAssertTrue(app.staticTexts["score"].wait(for: \.label, toEqual: "\(points) pts", timeout: 4))
+        XCTAssertTrue(app.buttons["found"].wait(for: \.isEnabled, toEqual: true, timeout: 3))
+        XCTAssertTrue(app.staticTexts["notice"].waitForExistence(timeout: 3))
+        XCTAssertFalse(app.staticTexts["draft"].exists)
+    }
+
+    @MainActor
     func testPlay() throws {
         continueAfterFailure = false
         let app = launch()
@@ -33,8 +41,7 @@ final class PlayTests: XCTestCase {
         XCTAssertEqual(app.staticTexts["draft"].label, "CROSSROAD")
         capture("Board")
         app.buttons["submit"].tap()
-        XCTAssertTrue(app.buttons["word-crossroad"].waitForExistence(timeout: 4))
-        XCTAssertEqual(app.staticTexts["score"].label, "8 pts")
+        waitForSubmission(app, points: 8)
         for tile in ["hap", "pi", "ne", "ss"] { app.buttons["tile-\(tile)"].tap() }
         app.buttons["submit"].tap()
         XCTAssertTrue(app.alerts.firstMatch.waitForExistence(timeout: 3))
@@ -57,7 +64,7 @@ final class PlayTests: XCTestCase {
         let parts = ["sk", "ate", "bo", "ard"]
         for part in parts { app.buttons["tile-\(part)"].tap() }
         app.buttons["submit"].tap()
-        XCTAssertTrue(app.buttons["word-skateboard"].waitForExistence(timeout: 4))
+        waitForSubmission(app, points: 8)
         let frames = parts.map { app.buttons["tile-\($0)"].frame }
         XCTAssertEqual(frames.map(\.midX), frames.map(\.midX).sorted())
         let unsolved = app.buttons["tile-ro"].frame
@@ -67,10 +74,11 @@ final class PlayTests: XCTestCase {
         capture("Pinned")
         for part in parts.prefix(2) { app.buttons["tile-\(part)"].tap() }
         app.buttons["submit"].tap()
-        XCTAssertTrue(app.buttons["word-skate"].waitForExistence(timeout: 4))
-        XCTAssertEqual(app.staticTexts["score"].label, "10 pts")
+        waitForSubmission(app, points: 10)
         capture("ShortWord")
-        app.buttons["word-skate"].tap()
+        XCTAssertFalse(app.buttons["word-skate"].exists)
+        XCTAssertFalse(app.buttons["word-skateboard"].exists)
+        app.buttons["found"].tap()
         app.swipeUp()
         XCTAssertTrue(app.staticTexts["SKATEBOARD"].waitForExistence(timeout: 4))
         XCTAssertTrue(app.staticTexts["SKATE"].exists)
